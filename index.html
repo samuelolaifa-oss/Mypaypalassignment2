@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayPal — Pay Smarter. Everywhere. | www.academicpaypal.com</title>
+<link rel="canonical" href="https://www.academicpaypal.com" />
+<meta property="og:url" content="https://www.academicpaypal.com" />
+<meta property="og:title" content="PayPal V2 — Pay Smarter. Everywhere." />
+<meta property="og:description" content="PayPal V2 Academic Microsite — BUS6140 Business Administration Capstone · Samuel Olaifa · Learner ID 162479" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & base ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --navy:   #0A1628;
+  --blue:   #003087;
+  --mid:    #0070BA;
+  --sky:    #009CDE;
+  --ice:    #D6EEF8;
+  --cream:  #F7F9FC;
+  --white:  #FFFFFF;
+  --slate:  #4A5568;
+  --dim:    #6B7280;
+  --border: #E2E8F0;
+  --green:  #00B87C;
+  --amber:  #F59E0B;
+  --red:    #EF4444;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+  --fs-4xl: 3rem;
+  --fs-5xl: 4rem;
+  --fs-hero: clamp(2.75rem, 6vw, 5.5rem);
+
+  --radius: 16px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --shadow: 0 4px 24px rgba(0,48,135,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,48,135,0.14);
+  --transition: 0.22s ease;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Pages ──────────────────────────────────────────────────────────────────── */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ── Nav ────────────────────────────────────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  height: 68px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; cursor: pointer;
+}
+.nav-logo-mark {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--sky) 100%);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-mark svg { width: 22px; height: 22px; }
+.nav-logo-text { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+.nav-links { display: flex; gap: 2px; }
+.nav-link {
+  background: none; border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: var(--fs-sm); font-weight: 500;
+  color: var(--slate); padding: 8px 14px; border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+.nav-link:hover { background: var(--ice); color: var(--blue); }
+.nav-link.active { color: var(--blue); background: var(--ice); }
+.nav-cta {
+  background: var(--blue); color: var(--white); border: none; cursor: pointer;
+  font-family: 'Sora', sans-serif; font-size: var(--fs-sm); font-weight: 600;
+  padding: 10px 22px; border-radius: var(--radius-pill);
+  transition: var(--transition);
+}
+.nav-cta:hover { background: var(--mid); transform: translateY(-1px); box-shadow: var(--shadow); }
+
+/* ── Shared utilities ───────────────────────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'DM Mono', monospace; font-size: var(--fs-xs); font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: var(--radius-pill);
+}
+.tag-blue { background: var(--ice); color: var(--blue); }
+.tag-green { background: #D1FAE5; color: #065F46; }
+.tag-amber { background: #FEF3C7; color: #92400E; }
+
+.section { padding: clamp(4rem, 8vw, 7rem) 0; }
+.section-sm { padding: clamp(2rem, 4vw, 3.5rem) 0; }
+
+.headline {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+}
+.subline {
+  font-size: var(--fs-lg); color: var(--slate); line-height: 1.6; max-width: 56ch;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Sora', sans-serif; font-weight: 600; font-size: var(--fs-base);
+  padding: 14px 28px; border-radius: var(--radius-pill);
+  border: none; cursor: pointer; transition: var(--transition); text-decoration: none;
+}
+.btn-primary { background: var(--blue); color: var(--white); }
+.btn-primary:hover { background: var(--mid); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.btn-outline { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+.btn-outline:hover { background: var(--ice); }
+.btn-white { background: var(--white); color: var(--navy); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+/* ──────────────────────────────────────────────────────────────────────────── */
+/*  PAGE 1: HOME                                                                */
+/* ──────────────────────────────────────────────────────────────────────────── */
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #0A2350 50%, #0D3370 100%);
+  padding: clamp(5rem, 10vw, 9rem) 0 0;
+  overflow: hidden;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 80% 40%, rgba(0,156,222,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.hero-eyebrow { margin-bottom: 1.5rem; }
+.hero-headline {
+  font-family: 'Sora', sans-serif;
+  font-size: var(--fs-hero);
+  font-weight: 800; line-height: 1.0; letter-spacing: -0.03em;
+  color: var(--white); margin-bottom: 1.5rem;
+}
+.hero-headline .accent { color: var(--sky); }
+.hero-sub {
+  font-size: var(--fs-lg); color: rgba(255,255,255,0.72); line-height: 1.7;
+  max-width: 48ch; margin-bottom: 2.5rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+.hero-trust {
+  display: flex; align-items: center; gap: 1rem;
+  padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.12);
+}
+.hero-trust-item {
+  font-size: var(--fs-xs); color: rgba(255,255,255,0.55);
+  font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.07em;
+}
+.hero-trust-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.2); }
+
+/* Hero visual — transaction stream */
+.hero-visual { position: relative; padding-bottom: clamp(2rem, 5vw, 4rem); }
+.hero-card-stack { position: relative; width: 100%; }
+
+.glass-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  color: white;
+}
+.main-card { margin-bottom: 1rem; }
+.card-label { font-size: var(--fs-xs); color: rgba(255,255,255,0.5); font-family: 'DM Mono',monospace; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.card-amount { font-family: 'Sora', sans-serif; font-size: var(--fs-3xl); font-weight: 700; }
+.card-sub { font-size: var(--fs-sm); color: rgba(255,255,255,0.6); margin-top: 0.25rem; }
+
+.status-pills { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+.status-pill {
+  font-size: var(--fs-xs); font-family: 'DM Mono', monospace;
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);
+}
+.status-pill.green { background: rgba(0,184,124,0.2); color: #6EE7B7; }
+.status-pill.blue { background: rgba(0,156,222,0.2); color: #7DD3FC; }
+
+.mini-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.mini-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 1rem;
+}
+.mini-card-icon { font-size: 1.25rem; margin-bottom: 0.4rem; }
+.mini-card-label { font-size: var(--fs-xs); color: rgba(255,255,255,0.5); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+.mini-card-value { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 700; margin-top: 0.2rem; }
+
+/* Stat strip */
+.stat-strip {
+  background: var(--cream); border-top: 1px solid var(--border);
+  padding: 2.5rem 0;
+}
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+.stat-number { font-family: 'Sora', sans-serif; font-size: var(--fs-3xl); font-weight: 800; color: var(--blue); line-height: 1; }
+.stat-label { font-size: var(--fs-sm); color: var(--slate); margin-top: 0.4rem; }
+
+/* ICP — who it's for */
+.icp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+.icp-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 2rem; background: var(--white);
+  box-shadow: var(--shadow); transition: var(--transition);
+}
+.icp-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.icp-icon { font-size: 2rem; margin-bottom: 1rem; }
+.icp-title { font-family: 'Sora', sans-serif; font-size: var(--fs-xl); font-weight: 700; margin-bottom: 0.75rem; }
+.icp-desc { font-size: var(--fs-base); color: var(--slate); line-height: 1.65; }
+.icp-features { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.icp-feature {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  font-size: var(--fs-sm); color: var(--slate);
+}
+.icp-feature::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+/* Surface strip */
+.surface-strip { background: var(--navy); padding: 4rem 0; }
+.surface-heading { font-family: 'Sora', sans-serif; font-size: var(--fs-2xl); font-weight: 700; color: white; text-align: center; margin-bottom: 2.5rem; }
+.surface-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.surface-item {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); padding: 1.5rem; text-align: center;
+  transition: var(--transition);
+}
+.surface-item:hover { background: rgba(255,255,255,0.1); }
+.surface-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.surface-label { font-family: 'Sora', sans-serif; font-size: 0.9rem; font-weight: 600; color: white; }
+.surface-sub { font-size: var(--fs-xs); color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+
+/* ──────────────────────────────────────────────────────────────────────────── */
+/*  PAGE 2: PRODUCT                                                             */
+/* ──────────────────────────────────────────────────────────────────────────── */
+.product-hero {
+  background: linear-gradient(160deg, var(--ice) 0%, white 60%);
+  padding: clamp(4rem, 8vw, 7rem) 0 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.feature-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem;
+  box-shadow: var(--shadow); transition: var(--transition);
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--sky); }
+.feature-icon {
+  width: 48px; height: 48px; border-radius: 12px; margin-bottom: 1.25rem;
+  display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+}
+.feature-title { font-family: 'Sora', sans-serif; font-size: var(--fs-lg); font-weight: 700; margin-bottom: 0.75rem; }
+.feature-desc { font-size: var(--fs-sm); color: var(--slate); line-height: 1.7; }
+.feature-metric {
+  margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border);
+  font-family: 'DM Mono', monospace; font-size: var(--fs-xs);
+  color: var(--blue); text-transform: uppercase; letter-spacing: 0.07em;
+}
+
+/* Journey timeline */
+.journey { background: var(--cream); }
+.journey-steps { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+.journey-step {
+  display: grid; grid-template-columns: 72px 1fr; gap: 1.5rem;
+  padding: 2rem 0; border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.journey-step:last-child { border-bottom: none; }
+.step-num {
+  font-family: 'Sora', sans-serif; font-size: var(--fs-3xl); font-weight: 800;
+  color: var(--ice); line-height: 1;
+}
+.step-content h3 { font-family: 'Sora', sans-serif; font-size: var(--fs-xl); font-weight: 700; margin-bottom: 0.5rem; }
+.step-content p { color: var(--slate); font-size: var(--fs-base); line-height: 1.65; }
+.step-tag { margin-top: 0.75rem; }
+
+/* Venmo section */
+.venmo-section { background: var(--navy); }
+.venmo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.venmo-features { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+.venmo-feature {
+  display: flex; gap: 1rem; align-items: flex-start;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 1.25rem;
+}
+.vf-icon { font-size: 1.5rem; flex-shrink: 0; }
+.vf-text h4 { font-family: 'Sora', sans-serif; font-weight: 600; color: white; margin-bottom: 0.25rem; }
+.vf-text p { font-size: var(--fs-sm); color: rgba(255,255,255,0.6); }
+
+.venmo-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.venmo-metric {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 1.5rem; text-align: center;
+}
+.vm-number { font-family: 'Sora', sans-serif; font-size: var(--fs-2xl); font-weight: 800; color: var(--sky); }
+.vm-label { font-size: var(--fs-xs); color: rgba(255,255,255,0.5); margin-top: 0.3rem; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.07em; }
+
+/* ──────────────────────────────────────────────────────────────────────────── */
+/*  PAGE 3: PRICING                                                             */
+/* ──────────────────────────────────────────────────────────────────────────── */
+.pricing-hero {
+  background: linear-gradient(160deg, var(--ice) 0%, white 60%);
+  padding: clamp(4rem, 8vw, 7rem) 0 clamp(3rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--border); text-align: center;
+}
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.pricing-card {
+  border: 2px solid var(--border); border-radius: var(--radius);
+  padding: 2.5rem 2rem; background: var(--white);
+  transition: var(--transition); position: relative;
+}
+.pricing-card:hover { border-color: var(--sky); box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.pricing-card.featured {
+  border-color: var(--blue); background: var(--navy); color: white;
+}
+.pricing-card.featured .pricing-desc { color: rgba(255,255,255,0.65); }
+.pricing-card.featured .price-label { color: rgba(255,255,255,0.5); }
+.featured-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--sky); color: white;
+  font-family: 'DM Mono', monospace; font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 16px; border-radius: var(--radius-pill);
+}
+.pricing-tier { font-family: 'Sora', sans-serif; font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sky); margin-bottom: 0.75rem; }
+.pricing-card.featured .pricing-tier { color: var(--sky); }
+.pricing-name { font-family: 'Sora', sans-serif; font-size: var(--fs-2xl); font-weight: 800; line-height: 1.1; margin-bottom: 0.75rem; }
+.pricing-desc { font-size: var(--fs-sm); color: var(--slate); margin-bottom: 2rem; line-height: 1.6; }
+.price-display { margin-bottom: 2rem; }
+.price-rate { font-family: 'Sora', sans-serif; font-size: var(--fs-3xl); font-weight: 800; color: var(--blue); }
+.pricing-card.featured .price-rate { color: var(--sky); }
+.price-label { font-size: var(--fs-sm); color: var(--slate); }
+.pricing-features { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+.p-feat {
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  font-size: var(--fs-sm);
+}
+.p-feat-check { color: var(--green); font-weight: 700; flex-shrink: 0; }
+.pricing-card.featured .p-feat { color: rgba(255,255,255,0.8); }
+.pricing-card.featured .p-feat-check { color: #6EE7B7; }
+.pricing-btn {
+  width: 100%; padding: 14px; border-radius: var(--radius-pill);
+  font-family: 'Sora', sans-serif; font-weight: 600; font-size: var(--fs-base);
+  cursor: pointer; border: 2px solid var(--blue); transition: var(--transition);
+}
+.pricing-btn-outline { background: transparent; color: var(--blue); }
+.pricing-btn-outline:hover { background: var(--ice); }
+.pricing-btn-primary { background: var(--blue); color: white; border-color: var(--blue); }
+.pricing-btn-primary:hover { background: var(--mid); }
+.pricing-btn-white { background: white; color: var(--navy); border-color: white; }
+.pricing-btn-white:hover { background: var(--ice); color: var(--blue); }
+
+/* Fee table */
+.fee-table { margin-top: 4rem; background: var(--cream); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+.fee-table-header { background: var(--blue); color: white; padding: 1.25rem 2rem; }
+.fee-table-header h3 { font-family: 'Sora', sans-serif; font-size: var(--fs-lg); font-weight: 700; }
+.fee-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 1rem 2rem; border-bottom: 1px solid var(--border); align-items: center; }
+.fee-row.head { background: #EEF3FA; font-family: 'DM Mono', monospace; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.07em; color: var(--slate); font-weight: 500; }
+.fee-row:last-child { border-bottom: none; }
+.fee-name { font-size: var(--fs-sm); font-weight: 500; }
+.fee-val { font-family: 'DM Mono', monospace; font-size: var(--fs-sm); text-align: center; color: var(--blue); }
+.fee-highlight { color: var(--green); font-weight: 600; }
+
+/* ──────────────────────────────────────────────────────────────────────────── */
+/*  PAGE 4: TRUST & CTA                                                         */
+/* ──────────────────────────────────────────────────────────────────────────── */
+.trust-hero {
+  background: linear-gradient(160deg, #0A2350 0%, var(--navy) 100%);
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  text-align: center;
+}
+.trust-hero-headline { color: white; font-size: var(--fs-hero); }
+.trust-hero-sub { color: rgba(255,255,255,0.65); font-size: var(--fs-lg); max-width: 52ch; margin: 1.25rem auto 2.5rem; }
+.proof-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.proof-num-item {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); padding: 1.75rem; text-align: center;
+}
+.pn-value { font-family: 'Sora', sans-serif; font-size: var(--fs-3xl); font-weight: 800; color: var(--sky); }
+.pn-label { font-size: var(--fs-xs); color: rgba(255,255,255,0.5); margin-top: 0.4rem; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.07em; }
+.pn-source { font-size: 0.65rem; color: rgba(255,255,255,0.3); margin-top: 0.4rem; }
+
+/* Testimonials */
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.testimonial-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem;
+  box-shadow: var(--shadow); transition: var(--transition);
+}
+.testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.t-quote {
+  font-size: var(--fs-base); color: var(--slate); line-height: 1.7;
+  margin-bottom: 1.5rem; font-style: italic;
+}
+.t-quote::before { content: '\201C'; font-size: 2rem; color: var(--sky); line-height: 0; vertical-align: -0.5rem; margin-right: 2px; }
+.t-author { display: flex; align-items: center; gap: 0.75rem; }
+.t-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.85rem; color: white;
+  flex-shrink: 0;
+}
+.t-name { font-family: 'Sora', sans-serif; font-weight: 600; font-size: var(--fs-sm); }
+.t-role { font-size: var(--fs-xs); color: var(--dim); }
+.t-stars { color: var(--amber); font-size: 0.75rem; letter-spacing: 2px; margin-top: 2px; }
+
+/* Trust seals */
+.seals-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 3.5rem; }
+.seal {
+  display: flex; align-items: center; gap: 0.6rem;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-pill); padding: 0.6rem 1.25rem;
+  font-size: var(--fs-sm); font-weight: 500; box-shadow: var(--shadow);
+}
+.seal-icon { font-size: 1rem; }
+
+/* Final CTA */
+.final-cta {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--mid) 50%, var(--sky) 100%);
+  padding: clamp(4rem, 8vw, 7rem) 0; text-align: center;
+}
+.final-cta-headline { font-family: 'Sora', sans-serif; font-size: var(--fs-4xl); font-weight: 800; color: white; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+.final-cta-sub { font-size: var(--fs-lg); color: rgba(255,255,255,0.8); max-width: 48ch; margin: 0 auto 2.5rem; }
+.final-cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.final-note { margin-top: 1.5rem; font-size: var(--fs-xs); color: rgba(255,255,255,0.5); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ── URL pill in nav ──────────────────────────────────────────────────────────── */
+.nav-url {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--ice); border-radius: var(--radius-pill);
+  padding: 5px 14px;
+  font-family: 'DM Mono', monospace; font-size: 0.72rem; font-weight: 500;
+  color: var(--blue); letter-spacing: 0.03em; text-decoration: none;
+  border: 1px solid rgba(0,112,186,0.20); transition: var(--transition);
+}
+.nav-url:hover { background: var(--blue); color: var(--white); }
+.nav-url-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+/* ── Footer ─────────────────────────────────────────────────────────────────── */
+footer {
+  background: var(--navy); color: rgba(255,255,255,0.5);
+  padding: 2.5rem 0 1.75rem; text-align: center; font-size: var(--fs-xs);
+  font-family: 'DM Mono', monospace; letter-spacing: 0.05em;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-url {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 700;
+  color: var(--white); letter-spacing: -0.01em; margin-bottom: 0.6rem;
+  text-decoration: none;
+}
+.footer-url-dot { width: 8px; height: 8px; border-radius: 50%; background: #00d084; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+.footer-divider { width: 1px; height: 16px; background: rgba(255,255,255,0.15); display: inline-block; margin: 0 0.75rem; vertical-align: middle; }
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-grid, .venmo-grid, .icp-grid { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .stat-grid, .surface-grid { grid-template-columns: repeat(2,1fr); }
+  .features-grid, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .proof-nums { grid-template-columns: repeat(2,1fr); }
+  .fee-row { grid-template-columns: 2fr 1fr 1fr; }
+  .fee-row .fee-val:last-child { display: none; }
+  .mini-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .surface-grid { grid-template-columns: 1fr 1fr; }
+  .proof-nums { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .nav-url { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M7 12C7 8.13 10.13 5 14 5h1.5C17.43 5 19 6.57 19 8.5S17.43 12 15.5 12H13l-1 6H9l1-6H7z" fill="white" opacity="0.9"/>
+        <path d="M5 14c0-3.31 2.69-6 6-6h1.5c1.38 0 2.5 1.12 2.5 2.5S13.88 13 12.5 13H11l-1 5H7l1-4H5z" fill="white" opacity="0.5"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">PayPal</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-link" id="nav-product" onclick="showPage('product')">Product</button>
+    <button class="nav-link" id="nav-pricing" onclick="showPage('pricing')">Pricing</button>
+    <button class="nav-link" id="nav-trust" onclick="showPage('trust')">Trust</button>
+  </div>
+  <a class="nav-url" href="https://www.academicpaypal.com" target="_blank" rel="noopener">
+    <span class="nav-url-dot"></span>www.academicpaypal.com
+  </a>
+  <button class="nav-cta" onclick="showPage('trust')">Get Started →</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE 1: HOME                                                               -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="tag tag-blue">✦ Smarter Payments — 2026</span>
+          </div>
+          <h1 class="hero-headline">
+            Pay smarter.<br><span class="accent">Everywhere</span><br>you shop.
+          </h1>
+          <p class="hero-sub">
+            One account. Every surface. Online checkout, in-store tap, AI shopping agents — PayPal moves with you, secured by fraud intelligence that protects over $1.7 trillion in payments annually.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showPage('trust')">Create free account →</button>
+            <button class="btn btn-outline" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.3);" onclick="showPage('product')">See what's new</button>
+          </div>
+          <div class="hero-trust">
+            <span class="hero-trust-item">439M accounts</span>
+            <div class="hero-trust-divider"></div>
+            <span class="hero-trust-item">200 markets</span>
+            <div class="hero-trust-divider"></div>
+            <span class="hero-trust-item">$4B fraud stopped</span>
+            <div class="hero-trust-divider"></div>
+            <span class="hero-trust-item">25B transactions/yr</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="glass-card main-card">
+              <div class="card-label">Total protected this month</div>
+              <div class="card-amount">$12,847.50</div>
+              <div class="card-sub">Across 3 accounts · Real-time AI fraud monitoring</div>
+              <div class="status-pills">
+                <span class="status-pill green">● All clear</span>
+                <span class="status-pill blue">AI Shield active</span>
+                <span class="status-pill">BNPL available</span>
+              </div>
+            </div>
+            <div class="mini-cards">
+              <div class="mini-card">
+                <div class="mini-card-icon">⚡</div>
+                <div class="mini-card-label">Fastlane</div>
+                <div class="mini-card-value">36% faster</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-card-icon">🤖</div>
+                <div class="mini-card-label">AI Checkout</div>
+                <div class="mini-card-value">Chat → Buy</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-card-icon">🛡️</div>
+                <div class="mini-card-label">Buyer Protection</div>
+                <div class="mini-card-value">Every order</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-card-icon">🌍</div>
+                <div class="mini-card-label">Cross-border</div>
+                <div class="mini-card-value">200 markets</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-strip">
+    <div class="container">
+      <div class="stat-grid">
+        <div>
+          <div class="stat-number">$1.79T</div>
+          <div class="stat-label">Total payment volume, 2025</div>
+        </div>
+        <div>
+          <div class="stat-number">439M</div>
+          <div class="stat-label">Active accounts worldwide</div>
+        </div>
+        <div>
+          <div class="stat-number">$4B</div>
+          <div class="stat-label">Merchant fraud losses prevented</div>
+        </div>
+        <div>
+          <div class="stat-number">80%+</div>
+          <div class="stat-label">Checkout conversion lift with Fastlane</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--white);">
+    <div class="container">
+      <div class="tag tag-blue" style="margin-bottom:1.25rem;">Who it's for</div>
+      <h2 class="headline" style="font-size:var(--fs-3xl); margin-bottom:0.75rem;">Built for two kinds of people.</h2>
+      <p class="subline">Everyday shoppers who want convenience and trust. Business owners who need conversions and confidence.</p>
+      <div class="icp-grid">
+        <div class="icp-card">
+          <div class="icp-icon">🛍️</div>
+          <div class="icp-title">Shoppers & Consumers</div>
+          <p class="icp-desc">For digitally active individuals who want a payment account that goes everywhere they shop — online, in-store, and now inside AI assistants.</p>
+          <div class="icp-features">
+            <div class="icp-feature">Instant checkout at 30M+ merchants, no typing required</div>
+            <div class="icp-feature">Buy Now Pay Later at checkout — 0% interest on eligible orders</div>
+            <div class="icp-feature">PayPal and Venmo debit cards accepted everywhere</div>
+            <div class="icp-feature">Buyer Protection on every eligible purchase</div>
+            <div class="icp-feature">Shop with AI assistants — ChatGPT, Perplexity and more</div>
+          </div>
+        </div>
+        <div class="icp-card">
+          <div class="icp-icon">🏪</div>
+          <div class="icp-title">Businesses & Merchants</div>
+          <p class="icp-desc">For growing businesses that need payments to convert — not just process. From checkout to in-store to AI storefronts, one integration covers every surface.</p>
+          <div class="icp-features">
+            <div class="icp-feature">Fastlane guest checkout: 36% faster, 80%+ conversion gain</div>
+            <div class="icp-feature">One integration unlocks web, in-store, and AI commerce</div>
+            <div class="icp-feature">BNPL increases average order value by up to 80%</div>
+            <div class="icp-feature">AI fraud tools prevent losses with machine precision</div>
+            <div class="icp-feature">Connect your store to Shopify, Wix, BigCommerce and more</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-strip">
+    <div class="container">
+      <h2 class="surface-heading">Pay on every surface.</h2>
+      <div class="surface-grid">
+        <div class="surface-item">
+          <div class="surface-icon">🌐</div>
+          <div class="surface-label">Online Checkout</div>
+          <div class="surface-sub">Fastlane one-click</div>
+        </div>
+        <div class="surface-item">
+          <div class="surface-icon">📱</div>
+          <div class="surface-label">Mobile & In-Store</div>
+          <div class="surface-sub">Tap to pay, debit card</div>
+        </div>
+        <div class="surface-item">
+          <div class="surface-icon">🤖</div>
+          <div class="surface-label">AI Agents</div>
+          <div class="surface-sub">Chat → instant buy</div>
+        </div>
+        <div class="surface-item">
+          <div class="surface-icon">🌍</div>
+          <div class="surface-label">Cross-Border</div>
+          <div class="surface-sub">200 markets, PYUSD</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE 2: PRODUCT                                                            -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-product" class="page">
+
+  <section class="product-hero">
+    <div class="container">
+      <span class="tag tag-blue" style="margin-bottom:1.25rem;">What's new in V2</span>
+      <h1 class="headline" style="font-size:var(--fs-4xl); max-width:20ch; margin-bottom:1rem;">Smarter checkout. Deeper protection. More ways to pay.</h1>
+      <p class="subline" style="margin-bottom:3rem;">PayPal V2 brings AI-powered checkout, an expanded Venmo financial platform, and agentic commerce — all secured by fraud intelligence trained on 25 billion annual transactions.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="showPage('trust')">Get started free →</button>
+        <button class="btn btn-outline" onclick="showPage('pricing')">View pricing</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="headline" style="font-size:var(--fs-3xl); margin-bottom:0.5rem;">Six things that changed.</h2>
+      <p class="subline" style="margin-bottom:0;">Every feature below addresses a real friction point — or extends something you already trusted into a new place.</p>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#EEF7FF;">⚡</div>
+          <div class="feature-title">Fastlane Checkout</div>
+          <p class="feature-desc">Guest checkout that actually works. PayPal stores your payment credentials network-wide — one tap completes your order at any participating merchant, no account required.</p>
+          <div class="feature-metric">⚡ 36% faster · 80%+ higher conversion</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#F0FFF4;">🤖</div>
+          <div class="feature-title">AI Agent Payments</div>
+          <p class="feature-desc">Shop inside ChatGPT, Perplexity, and Google's AI tools — and pay with PayPal without leaving the conversation. Buyer Protection covers every AI-initiated purchase.</p>
+          <div class="feature-metric">🛍️ 1,200% growth in AI shopping traffic, 2025</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#FFF8F0;">🛡️</div>
+          <div class="feature-title">AI Fraud Shield</div>
+          <p class="feature-desc">Machine learning trained on 25 billion transactions per year spots fraud patterns in milliseconds. Fewer false holds, fewer blocked payments — just the bad actors stopped.</p>
+          <div class="feature-metric">🛡️ $4B in merchant losses prevented, 2025</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#F5F0FF;">💳</div>
+          <div class="feature-title">Buy Now, Pay Later</div>
+          <p class="feature-desc">Split any eligible purchase into four interest-free payments. BNPL is surfaced at the right moment — in checkout, in AI shopping assistants, and in your Venmo app.</p>
+          <div class="feature-metric">📈 80% higher average order values with BNPL</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#F0FFF4;">📍</div>
+          <div class="feature-title">PayPal Everywhere</div>
+          <p class="feature-desc">Use your PayPal or Venmo debit card in-store, at restaurants, and for everyday purchases. Tap to pay on iPhone. Accepted wherever Mastercard or Visa is taken.</p>
+          <div class="feature-metric">🏪 Venmo debit card TPV +60% year-on-year</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#EEF7FF;">🌍</div>
+          <div class="feature-title">Cross-Border & PYUSD</div>
+          <p class="feature-desc">Send money internationally with near-instant settlement using PYUSD, PayPal's US dollar stablecoin. Shop globally with PayPal World — your wallet works across borders without extra accounts.</p>
+          <div class="feature-metric">🌍 200 markets · PYUSD instant settlement</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section journey">
+    <div class="container">
+      <span class="tag tag-green" style="margin-bottom:1.25rem;">Customer journey</span>
+      <h2 class="headline" style="font-size:var(--fs-3xl); margin-bottom:0.5rem;">From sign-up to transaction in minutes.</h2>
+      <p class="subline">V2 removes the friction that made payment apps feel like paperwork.</p>
+      <div class="journey-steps">
+        <div class="journey-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Sign up in seconds</h3>
+            <p>Register with your email or mobile number. You can start making payments immediately — identity verification happens progressively, only when the transaction requires it. No upfront form-filling for low-risk purchases.</p>
+            <div class="step-tag"><span class="tag tag-green">✦ No full KYC on day one</span></div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Connect your payment sources</h3>
+            <p>Link a bank account, debit card, or credit card. Or use your PayPal balance directly. Once linked, Fastlane remembers your details across every participating merchant — so you never fill in card numbers again.</p>
+            <div class="step-tag"><span class="tag tag-blue">✦ Works across 30M+ merchants instantly</span></div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Pay anywhere — including inside AI</h3>
+            <p>Check out on any website, tap your PayPal debit card in-store, send money on Venmo, or complete a purchase inside a ChatGPT or Perplexity conversation. The same account, the same protection, every surface.</p>
+            <div class="step-tag"><span class="tag tag-blue">✦ Agent Ready — AI commerce built in</span></div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Protected every step</h3>
+            <p>Every eligible purchase comes with PayPal Buyer Protection. Real-time dispute status keeps you informed without waiting on hold. AI-powered fraud monitoring works in the background on every transaction, every day.</p>
+            <div class="step-tag"><span class="tag tag-green">✦ Buyer Protection 2.0 — real-time status</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section venmo-section">
+    <div class="container">
+      <div class="venmo-grid">
+        <div>
+          <span class="tag" style="background:rgba(0,156,222,0.2);color:var(--sky);margin-bottom:1.25rem;">Venmo — now a financial platform</span>
+          <h2 class="headline" style="font-size:var(--fs-3xl);color:white;margin-bottom:1rem;">Not just P2P anymore.</h2>
+          <p style="color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:0.5rem;">Venmo has grown into a full consumer financial services platform. Send money, spend with merchants, build savings, and access BNPL — all in one app you already have.</p>
+          <div class="venmo-features">
+            <div class="venmo-feature">
+              <div class="vf-icon">💸</div>
+              <div class="vf-text"><h4>Pay with Venmo at brands</h4><p>Accepted at thousands of merchants including Target, Walmart, and Amazon — plus major food delivery and ride services.</p></div>
+            </div>
+            <div class="venmo-feature">
+              <div class="vf-icon">💳</div>
+              <div class="vf-text"><h4>Venmo Debit Card</h4><p>Use your Venmo balance everywhere Mastercard is accepted. Tap to pay, in-store, online, internationally.</p></div>
+            </div>
+            <div class="venmo-feature">
+              <div class="vf-icon">⏱️</div>
+              <div class="vf-text"><h4>BNPL in Venmo</h4><p>Split purchases into four interest-free payments directly from your Venmo account, at checkout or after the fact.</p></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="venmo-metrics">
+            <div class="venmo-metric"><div class="vm-number">+60%</div><div class="vm-label">Debit card TPV growth</div></div>
+            <div class="venmo-metric"><div class="vm-number">+10%</div><div class="vm-label">Overall volume Q4 2024</div></div>
+            <div class="venmo-metric"><div class="vm-number">+20%</div><div class="vm-label">BNPL volume growth</div></div>
+            <div class="venmo-metric"><div class="vm-number">80%</div><div class="vm-label">Higher AOV with BNPL</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE 3: PRICING                                                            -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-pricing" class="page">
+
+  <section class="pricing-hero">
+    <div class="container">
+      <span class="tag tag-blue" style="margin-bottom:1.25rem;">Transparent pricing</span>
+      <h1 class="headline" style="font-size:var(--fs-4xl);margin-bottom:1rem;">Pay nothing to get started.<br>Grow into more.</h1>
+      <p class="subline" style="margin:0 auto;text-align:center;">For consumers, PayPal is always free to use. For businesses, simple percentage-based pricing with no monthly fees until you're ready to scale.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Consumer vs Business toggle label -->
+      <div style="display:flex;justify-content:center;gap:2rem;margin-bottom:3rem;">
+        <span class="tag tag-blue">For Consumers — Always Free to Use</span>
+        <span class="tag" style="background:var(--cream);color:var(--slate);">For Businesses — Pay as You Grow</span>
+      </div>
+
+      <div class="pricing-grid">
+
+        <!-- Consumer -->
+        <div class="pricing-card">
+          <div class="pricing-tier">Consumer</div>
+          <div class="pricing-name">Personal Account</div>
+          <p class="pricing-desc">For shoppers, senders, and anyone who wants a trusted digital wallet with buyer protection built in.</p>
+          <div class="price-display">
+            <div class="price-rate" style="color:var(--green);font-size:2.5rem;">Free</div>
+            <div class="price-label">Always. No monthly fee, no hidden charges.</div>
+          </div>
+          <div class="pricing-features">
+            <div class="p-feat"><span class="p-feat-check">✓</span>Send & receive money</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Fastlane checkout — auto-fill anywhere</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Buy Now Pay Later (0% interest, eligible orders)</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>PayPal debit card — use everywhere</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Buyer Protection on every eligible purchase</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>AI shopping (ChatGPT, Perplexity, Google)</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Venmo P2P + merchant payments</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Cross-border payments in 200 markets</div>
+          </div>
+          <button class="pricing-btn pricing-btn-outline" onclick="showPage('trust')">Create free account</button>
+        </div>
+
+        <!-- Business Standard — Featured -->
+        <div class="pricing-card featured">
+          <div class="featured-badge">Most Popular</div>
+          <div class="pricing-tier">Business</div>
+          <div class="pricing-name">Complete Payments</div>
+          <p class="pricing-desc">For growing businesses that need checkout, BNPL, in-store, and AI commerce — all from one integration.</p>
+          <div class="price-display">
+            <div class="price-rate">3.49% + 49¢</div>
+            <div class="price-label" style="color:rgba(255,255,255,0.5);">Per transaction. No monthly fee.</div>
+          </div>
+          <div class="pricing-features">
+            <div class="p-feat"><span class="p-feat-check">✓</span>Fastlane — 80%+ conversion lift</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>BNPL — 80% higher average order value</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>In-person tap payments (Verifone & Zettle)</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>AI commerce — Store Sync for agent discoverability</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Shopify, Wix, BigCommerce one-click setup</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>AI fraud detection — $4B in losses prevented</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>PayPal Ads — reach 439M active buyers</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Real-time analytics dashboard</div>
+          </div>
+          <button class="pricing-btn pricing-btn-white" onclick="showPage('trust')">Start selling today</button>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-name">Braintree Advanced</div>
+          <p class="pricing-desc">For high-volume merchants and platforms that need custom rates, advanced APIs, and dedicated support.</p>
+          <div class="price-display">
+            <div class="price-rate" style="font-size:1.5rem;">Custom pricing</div>
+            <div class="price-label">Volume-based rates. Dedicated account manager.</div>
+          </div>
+          <div class="pricing-features">
+            <div class="p-feat"><span class="p-feat-check">✓</span>Negotiated transaction rates</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Full Braintree API access</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Multi-currency & global acquiring</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>PYUSD stablecoin settlement</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>PayPal Open — unified payment platform</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>Enterprise fraud tools & risk APIs</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>24/7 dedicated technical support</div>
+            <div class="p-feat"><span class="p-feat-check">✓</span>SLA guarantees</div>
+          </div>
+          <button class="pricing-btn pricing-btn-outline" onclick="showPage('trust')">Talk to sales</button>
+        </div>
+
+      </div>
+
+      <!-- Fee table -->
+      <div class="fee-table">
+        <div class="fee-table-header"><h3>Common fee schedule — Complete Payments (Business)</h3></div>
+        <div class="fee-row head">
+          <span>Transaction type</span>
+          <span style="text-align:center;">Standard</span>
+          <span style="text-align:center;">Discounted</span>
+          <span style="text-align:center;">BNPL</span>
+        </div>
+        <div class="fee-row">
+          <span class="fee-name">Domestic card transaction</span>
+          <span class="fee-val">3.49% + 49¢</span>
+          <span class="fee-val fee-highlight">2.99% + 49¢ †</span>
+          <span class="fee-val">Merchant fee applies</span>
+        </div>
+        <div class="fee-row">
+          <span class="fee-name">PayPal wallet checkout</span>
+          <span class="fee-val">3.49% + 49¢</span>
+          <span class="fee-val fee-highlight">2.59% + 49¢ †</span>
+          <span class="fee-val">—</span>
+        </div>
+        <div class="fee-row">
+          <span class="fee-name">In-person / QR code</span>
+          <span class="fee-val">2.29% + 9¢</span>
+          <span class="fee-val">—</span>
+          <span class="fee-val">—</span>
+        </div>
+        <div class="fee-row">
+          <span class="fee-name">International transaction</span>
+          <span class="fee-val">+1.50% fee</span>
+          <span class="fee-val">—</span>
+          <span class="fee-val">—</span>
+        </div>
+        <div class="fee-row">
+          <span class="fee-name">Send money (domestic, bank)</span>
+          <span class="fee-val fee-highlight">Free</span>
+          <span class="fee-val">—</span>
+          <span class="fee-val">—</span>
+        </div>
+        <div class="fee-row" style="background:var(--cream);font-size:0.75rem;color:var(--dim);padding:0.75rem 2rem;">
+          <span style="grid-column:1/-1;">† Discounted rates available for eligible high-volume merchants and qualifying product integrations. BNPL fees vary by market and merchant agreement. All fees subject to PayPal's current fee schedule at paypal.com/fees. No monthly fees on Complete Payments standard plan.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- PAGE 4: TRUST & CTA                                                        -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div id="page-trust" class="page">
+
+  <section class="trust-hero">
+    <div class="container">
+      <span class="tag" style="background:rgba(0,156,222,0.15);color:var(--sky);margin-bottom:1.5rem;">Built on 25 years of trust</span>
+      <h1 class="headline trust-hero-headline">The numbers<br>behind the promise.</h1>
+      <p class="trust-hero-sub">PayPal's safety is measurable. Here's what the data says about why 439 million people trust us with their money.</p>
+      <div class="proof-nums">
+        <div class="proof-num-item">
+          <div class="pn-value">$4B</div>
+          <div class="pn-label">Merchant fraud prevented</div>
+          <div class="pn-source">AI fraud detection, 2025</div>
+        </div>
+        <div class="proof-num-item">
+          <div class="pn-value">25B+</div>
+          <div class="pn-label">Transactions monitored/yr</div>
+          <div class="pn-source">PayPal 10-K FY2025</div>
+        </div>
+        <div class="proof-num-item">
+          <div class="pn-value">200</div>
+          <div class="pn-label">Markets covered</div>
+          <div class="pn-source">Globally regulated</div>
+        </div>
+        <div class="proof-num-item">
+          <div class="pn-value">100%</div>
+          <div class="pn-label">Eligible purchases protected</div>
+          <div class="pn-source">PayPal Buyer Protection</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--cream);">
+    <div class="container">
+      <div class="tag tag-blue" style="margin-bottom:1.25rem;">What people say</div>
+      <h2 class="headline" style="font-size:var(--fs-3xl); margin-bottom:0.5rem;">Trusted by shoppers and sellers.</h2>
+      <p class="subline">From first-time buyers to growing businesses, here's what our customers experience.</p>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+          <p class="t-quote">Fastlane is the checkout I've always wanted. I bought three things this week and didn't type my card number once. It just works.</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:linear-gradient(135deg,#0070BA,#003087);">MR</div>
+            <div>
+              <div class="t-name">Maya R.</div>
+              <div class="t-role">Frequent online shopper · United States</div>
+              <div class="t-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="t-quote">Since we added PayPal BNPL, our average order value jumped. Customers who were hesitating on bigger purchases now convert. The setup through Shopify took twenty minutes.</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:linear-gradient(135deg,#00B87C,#375623);">JK</div>
+            <div>
+              <div class="t-name">James K.</div>
+              <div class="t-role">E-commerce founder · United Kingdom</div>
+              <div class="t-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="t-quote">I had a dispute last month. I expected to wait weeks. PayPal's system showed me exactly where my case was, updated me in real time, and resolved it in four days. Genuinely impressed.</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:linear-gradient(135deg,#F59E0B,#92400E);">SA</div>
+            <div>
+              <div class="t-name">Sofia A.</div>
+              <div class="t-role">Consumer account · Germany</div>
+              <div class="t-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="t-quote">We started using PayPal's AI fraud tools after a rough quarter of chargebacks. The false positive rate dropped dramatically. Our payments team actually has time to focus on growth now.</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:linear-gradient(135deg,#7C3AED,#4C1D95);">DL</div>
+            <div>
+              <div class="t-name">David L.</div>
+              <div class="t-role">Payments Director · Italy</div>
+              <div class="t-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="t-quote">The Venmo debit card is my everyday card now. I use it in-store, online, for food delivery — and I can see exactly where my money goes instantly. It's replaced my bank card for most things.</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:linear-gradient(135deg,#EC4899,#BE185D);">TN</div>
+            <div>
+              <div class="t-name">Taylor N.</div>
+              <div class="t-role">Venmo user · United States</div>
+              <div class="t-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="t-quote">We sell across Europe. PayPal's cross-border tools handle the currency complexity we used to struggle with. PYUSD has made our international payouts faster than any bank transfer we've tried.</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">CM</div>
+            <div>
+              <div class="t-name">Clara M.</div>
+              <div class="t-role">Cross-border merchant · France</div>
+              <div class="t-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust seals -->
+  <section class="section-sm" style="background:white;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="seals-row">
+        <div class="seal"><span class="seal-icon">🔒</span> 256-bit SSL Encryption</div>
+        <div class="seal"><span class="seal-icon">🛡️</span> Buyer Protection — Every Purchase</div>
+        <div class="seal"><span class="seal-icon">🏦</span> Regulated in 200 Markets</div>
+        <div class="seal"><span class="seal-icon">🤝</span> PCI DSS Level 1 Certified</div>
+        <div class="seal"><span class="seal-icon">⚡</span> 99.9% Platform Uptime</div>
+        <div class="seal"><span class="seal-icon">📞</span> 24/7 Fraud Monitoring</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2 class="final-cta-headline">Your safer, smarter<br>way to pay starts here.</h2>
+      <p class="final-cta-sub">Create a free account in under two minutes. No fees to get started. Buyer Protection from your very first purchase.</p>
+      <div class="final-cta-actions">
+        <button class="btn btn-white" style="font-size:1.05rem;padding:16px 36px;">Create free account →</button>
+        <button class="btn" style="background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.3);font-size:1.05rem;padding:16px 36px;" onclick="showPage('product')">See how it works</button>
+      </div>
+      <p class="final-note">No credit card required · No monthly fee · Cancel anytime</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <a class="footer-url" href="https://www.academicpaypal.com" target="_blank" rel="noopener">
+      <span class="footer-url-dot"></span>www.academicpaypal.com
+    </a>
+    <p style="margin-bottom:0.5rem;">
+      <span style="color:rgba(255,255,255,0.35);">PayPal V2 · Academic Microsite</span>
+      <span class="footer-divider"></span>
+      BUS6140 Business Administration Capstone
+      <span class="footer-divider"></span>
+      Samuel Olaifa · Learner ID 162479
+    </p>
+    <p>© 2026 PayPal Holdings, Inc. — This is a student academic microsite created for educational purposes. Not an official PayPal product. All metrics cited from publicly available PayPal SEC filings and earnings releases.</p>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navBtn = document.getElementById('nav-' + id);
+  if (navBtn) navBtn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
